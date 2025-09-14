@@ -12,17 +12,16 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "express": "^4.19.2",
-    "mongoose": "^8.6.2",
-    "morgan": "^1.10.0"
+    "express": "^5.1.0",
+    "mongoose": "^8.18.1",
+    "morgan": "^1.10.1"
   },
-  
   "devDependencies": {
-    "jest": "^29.7.0",
-    "nodemon": "^3.1.4",
-    "supertest": "^7.0.0"
+    "jest": "^30.1.3",
+    "nodemon": "^3.1.10",
+    "supertest": "^7.1.4"
   },
-  "jest": {
+    "jest": {
     "testEnvironment": "node",
     "globalTeardown": "./tests/teardown.js"
   },
