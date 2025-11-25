@@ -1,3 +1,7 @@
+const connectDB = require("./config/db");
+
+// connect to MongoDB before starting the server
+connectDB();
 const express = require("express");
 const app = express();
 const tourRouter = require("./routes/tourRouter");

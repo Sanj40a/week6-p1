@@ -2,7 +2,7 @@ const Tour = require("../models/tourModel");
 
 // GET /tours
 const getAllTours = (req, res) => {
-  const tours = Tour.getAll();
+  const tours = Tour.getAll();//Car.find({}).sort({ createdAt: -1 });
   res.json(tours);
 };
 
@@ -19,9 +19,9 @@ const createTour = (req, res) => {
 };
  
 // GET /tours/:tourId
-const getTourById = (req, res) => {
+const getTourById = async (req, res) => {
   const tourId = req.params.tourId;
-  const tour = Tour.findById(tourId);
+  const tour = await tourId.findById(tourId);
   if (tour) {
     res.json(tour);
   } else {
@@ -30,11 +30,15 @@ const getTourById = (req, res) => {
 };
 
 // PUT /tours/:tourId
-const updateTour = (req, res) => {
+const updateTour = async(req, res) => {
   const tourId = req.params.tourId;
-  const updatedTour = Tour.updateOneById(tourId, { ...req.body }); // Spread the req.body object
+  const updatedTour = await tourId.findOneAndUpdate(
+      { _id: carId },
+      { ...req.body },
+      { new: true }
+    );
 
-  if (updatedTour) {
+ if (updatedTour) {
     res.json(updatedTour);
   } else {
     // Handle update failure (e.g., tour not found)
@@ -43,10 +47,9 @@ const updateTour = (req, res) => {
 };
 
 // DELETE /tours/:tourId
-const deleteTour = (req, res) => {
+const deleteTour = async(req, res) => {
   const tourId = req.params.tourId;
-  const isDeleted = Tour.deleteOneById(tourId);
-
+  const isDeleted = await Tour.findOneAndDelete({ _id: tourId });
   if (isDeleted) {
     res.status(204).send(); // 204 No Content
   } else {
